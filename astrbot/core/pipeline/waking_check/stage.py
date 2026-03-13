@@ -58,6 +58,10 @@ class WakingCheckStage(Stage):
         self.friend_message_needs_wake_prefix = self.ctx.astrbot_config[
             "platform_settings"
         ].get("friend_message_needs_wake_prefix", False)
+        # 群聊是否需要 wake_prefix 或 @ 才能唤醒机器人
+        self.group_message_needs_wake_prefix = self.ctx.astrbot_config[
+            "platform_settings"
+        ].get("group_message_needs_wake_prefix", True)
         # 是否忽略机器人自己发送的消息
         self.ignore_bot_self_message = self.ctx.astrbot_config["platform_settings"].get(
             "ignore_bot_self_message",
@@ -138,6 +142,15 @@ class WakingCheckStage(Stage):
                     break
             # 检查是否是私聊
             if event.is_private_chat() and not self.friend_message_needs_wake_prefix:
+                is_wake = True
+                event.is_wake = True
+                event.is_at_or_wake_command = True
+                wake_prefix = ""
+            # 检查是否是群聊且不需要唤醒前缀
+            elif (
+                event.message_obj.type == MessageType.GROUP_MESSAGE
+                and not self.group_message_needs_wake_prefix
+            ):
                 is_wake = True
                 event.is_wake = True
                 event.is_at_or_wake_command = True

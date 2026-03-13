@@ -60,6 +60,7 @@ DEFAULT_CONFIG = {
         "empty_mention_waiting": True,
         "empty_mention_waiting_need_reply": True,
         "friend_message_needs_wake_prefix": False,
+        "group_message_needs_wake_prefix": True,
         "ignore_bot_self_message": False,
         "ignore_at_all": False,
     },
@@ -949,6 +950,10 @@ CONFIG_METADATA_2 = {
                     "friend_message_needs_wake_prefix": {
                         "type": "bool",
                         "hint": "启用后，私聊消息需要唤醒前缀才会被处理，同群聊一样。",
+                    },
+                    "group_message_needs_wake_prefix": {
+                        "type": "bool",
+                        "hint": "启用后，群聊消息需要唤醒前缀（如 /）或 @ 机器人才会被处理。禁用后，群聊中所有消息都会触发机器人回复。",
                     },
                     "ignore_bot_self_message": {
                         "type": "bool",
